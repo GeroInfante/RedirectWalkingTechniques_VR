@@ -9,7 +9,12 @@ public class VRPortal : MonoBehaviour
     public VRPortal destinationPortal;
     public Camera playerCamera; // La cámara del jugador, para calcular la posición relativa al portal
     public vrPortalCamera portalCamera; // Referencia al script que controla las cámaras del portal
-    
+    private struct DuplicatedObjects
+    {
+        public GameObject original;
+        public GameObject duplicate;
+    }
+    private List<DuplicatedObjects> duplicatedObjects = new List<DuplicatedObjects>();
     private bool portalCameraStatus = true; // Estado de las cámaras del portal
     private static readonly Matrix4x4 PortalFlip = Matrix4x4.Rotate(Quaternion.Euler(0f, 180f, 0f));
     //Para mostrar 
